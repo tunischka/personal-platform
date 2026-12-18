@@ -544,6 +544,10 @@ body{
 .k-prose th{background:var(--wood);font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
 .k-prose iframe{width:100%;height:70vh;border:2px solid var(--ink);border-radius:6px;background:#fff;box-shadow:4px 4px 0 rgba(28,26,23,.22)}
 
+/* cv page — only the document */
+.k-cv-frame{margin-top:26px;border:2px solid var(--ink);border-radius:6px;box-shadow:5px 5px 0 var(--ink);background:var(--paper2);overflow:hidden}
+.k-cv-frame iframe{display:block;width:100%;height:78vh;border:0}
+
 /* ttunatartare / reviews */
 .k-reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:24px}
 .k-review-card{background:var(--paper2);border:2px solid var(--ink);border-radius:6px;box-shadow:4px 4px 0 var(--ink);padding:16px 16px 12px;display:flex;flex-direction:column}
