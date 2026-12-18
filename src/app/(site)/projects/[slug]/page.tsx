@@ -1,11 +1,13 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
-import PDF from "@/components/PDF"; 
-
+import PDF from "@/components/PDF";
+import { projects } from "@/data/projects";
+import { getTagLabel } from "@/content/tags";
 
 export const runtime = "nodejs";
 
@@ -13,33 +15,44 @@ const ROOT = path.join(process.cwd(), "src", "content", "projects");
 
 export default async function ProjectPage({
   params,
-}: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;                   // ✅ Next 15 için gerekli
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
   const file = path.join(ROOT, `${slug}.mdx`);
   if (!fs.existsSync(file)) return notFound();
 
   const src = fs.readFileSync(file, "utf8");
   const { content, data } = matter(src);
+  const meta = projects.find((p) => p.href === `/projects/${slug}`);
 
-const mdx = await MDXRemote({
-  source: content,
-  options: {
-    mdxOptions: {
-      remarkPlugins: [remarkGfm],
+  const mdx = await MDXRemote({
+    source: content,
+    options: {
+      mdxOptions: {
+        remarkPlugins: [remarkGfm],
+      },
     },
-  },components: { PDF },
-});
-
+    components: { PDF },
+  });
 
   return (
-    <article className="mx-auto max-w-3xl px-4 py-10 rounded-3xl bg-white/70 dark:bg-white/[0.04] shadow-sm
-                        prose prose-slate dark:prose-invert prose-a:underline">
-      <h1>{(data as any).title ?? slug}</h1>
-      {mdx}
-      <style>{`
-        article object{ width:100%; height:70vh; border-radius:.75rem; border:1px solid rgba(0,0,0,.08);}
-        @media (max-width:640px){ article object{ height:60vh; } }
-      `}</style>
+    <article className="k-article k-page">
+      <Link className="k-back" href="/projects">
+        ← back to the board
+      </Link>
+      <div className="k-eyebrow">
+        <b>[</b> writeup // case study <b>]</b>
+      </div>
+      <h1 className="k-article-title">{(data as { title?: string }).title ?? meta?.title ?? slug}</h1>
+      {meta && (
+        <div className="k-tagrow">
+          {meta.tags.map((t) => (
+            <span className="k-tag" key={t}>{getTagLabel(t)}</span>
+          ))}
+        </div>
+      )}
+      <div className="k-prose">{mdx}</div>
     </article>
   );
 }

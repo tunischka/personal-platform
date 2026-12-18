@@ -1,22 +1,24 @@
-// src/app/(site)/projects/page.tsx
 import type { Metadata } from "next";
 import ProjectsClient from "./ProjectsClient";
 
 export const metadata: Metadata = {
-  title: "My Projects",
-  description: "A collection of my projects and case studies.",
+  title: "Projects",
+  description: "CTF writeups, forensics case studies and web pentest work by Tuna Gökgöz.",
 };
 
 export default function Page() {
   return (
-    <section className="py-12">
-      <div className="mx-auto max-w-5xl px-4">
-        <h1 className="text-4xl font-bold text-center mb-10">My Projects</h1>
-        <ProjectsClient />
-        <div className="mt-12 rounded-3xl border-2 border-dashed border-gray-300 p-10 text-center text-gray-500">
-          More projects coming soon...
+    <div className="k-page">
+      <section className="k-list-hero">
+        <div className="k-eyebrow">
+          <b>[</b> 01 // today&apos;s board <b>]</b>
         </div>
-      </div>
-    </section>
+        <h1 className="k-plain-title">Fresh from the board</h1>
+        <p className="k-lead">
+          CTF writeups, forensics labs and pentest receipts — cut to order, served cold.
+        </p>
+      </section>
+      <ProjectsClient />
+    </div>
   );
 }

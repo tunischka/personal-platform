@@ -287,3 +287,303 @@
 
 
 
+
+/* ============================================================
+   KITCHEN REDESIGN — cutting-board portfolio
+   ============================================================ */
+:root{
+  --paper:#f3ecdc; --paper2:#fbf7ed; --ink:#1c1a17; --tomato:#cf452e;
+  --herb:#5b7a4c; --butter:#e6c25c; --wood:#e4cfaa; --wood2:#d8bf95; --steel:#8a887f;
+}
+html{scroll-behavior:smooth}
+body{
+  background-color:var(--paper);
+  background-image:radial-gradient(rgba(28,26,23,.055) 1px,transparent 1px);
+  background-size:7px 7px;
+  color:var(--ink);
+  font-family:var(--font-sans),system-ui,-apple-system,sans-serif;
+  line-height:1.55;
+}
+::selection{background:var(--tomato);color:var(--paper)}
+.kitchen-site{
+  --serif:var(--font-serif),Georgia,serif;
+  --sans:var(--font-sans),system-ui,-apple-system,sans-serif;
+  --mono:var(--font-mono),ui-monospace,SFMono-Regular,Menlo,monospace;
+  min-height:100vh; color:var(--ink); font-family:var(--sans);
+}
+.kitchen-site a{color:inherit}
+.k-page{max-width:980px;margin:0 auto;padding:26px 28px 24px}
+
+/* knife navbar */
+.k-nav-wrap{max-width:980px;margin:0 auto;padding:26px 28px 0}
+.knife-nav{position:relative;height:86px;margin:2px 0 0}
+.knife-svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(4px 4px 0 var(--ink))}
+.knife-brand{
+  position:absolute;left:118px;top:50%;transform:translateY(-50%);
+  font-family:var(--mono);font-size:11px;font-weight:700;color:#fbf7ed;
+  text-decoration:none;white-space:nowrap;letter-spacing:.01em;
+}
+.knife-brand .at{color:var(--butter)}
+.knife-links{
+  position:absolute;left:318px;right:26px;top:0;bottom:0;
+  display:flex;align-items:center;gap:2px;font-family:var(--mono);font-size:12px;
+}
+.knife-links a{padding:5px 8px;text-decoration:none;border-radius:6px;white-space:nowrap}
+.knife-links a::before{content:"[";color:var(--steel);margin-right:3px}
+.knife-links a::after{content:"]";color:var(--steel);margin-left:3px}
+.knife-links a .idx{color:var(--steel);font-size:10px;margin-right:4px}
+.knife-links a:hover{background:rgba(28,26,23,.08)}
+.knife-links a.on{background:var(--ink);color:var(--paper)}
+.knife-links a.on::before,.knife-links a.on::after{color:#b7b0a0}
+.knife-links .sep{color:var(--ink);opacity:.35;font-weight:700}
+
+/* hero / page header */
+.k-hero{position:relative;padding:56px 0 42px;border-bottom:2px solid var(--ink)}
+.k-hero-grid{
+  position:relative;display:grid;grid-template-columns:1.18fr .82fr;gap:48px;
+  align-items:center;padding:56px 0 42px;border-bottom:2px solid var(--ink);
+}
+.k-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--herb);margin-bottom:16px}
+.k-eyebrow b{color:var(--tomato)}
+.k-name{
+  font-family:var(--serif);font-weight:400;font-size:clamp(64px,10vw,116px);
+  line-height:.86;letter-spacing:-.025em;margin:0 0 22px;
+}
+.k-hero-grid .k-name{font-size:clamp(58px,8.2vw,96px);margin-bottom:20px}
+.k-name em{font-style:italic;color:var(--tomato)}
+.tuna-line{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:.02em}
+.tuna-cut{
+  display:inline-block;padding:3px;background:var(--ink);transform:rotate(-1.6deg);
+  clip-path:polygon(1% 8%,99% 3%,100% 50%,99% 97%,1% 92%,0 50%);
+  filter:drop-shadow(4px 4px 0 rgba(28,26,23,.22));
+}
+.tuna-cut .meat{
+  display:block;padding:.12em .36em .11em .18em;line-height:.9;color:#fbf7ed;
+  background:repeating-linear-gradient(102deg,rgba(251,247,237,.30) 0 3px,transparent 3px 22px),
+    linear-gradient(180deg,#d95537,#c4402a);
+  clip-path:polygon(1% 8%,99% 3%,100% 50%,99% 97%,1% 92%,0 50%);
+}
+.catch-tag{
+  font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  background:var(--butter);color:var(--ink);border:2px solid var(--ink);border-radius:4px;
+  padding:5px 7px;transform:rotate(4deg);box-shadow:2px 2px 0 var(--ink);white-space:nowrap;
+  line-height:1.2;margin-top:.35em;
+}
+.catch-tag b{color:var(--tomato)}
+.k-lead{font-size:18px;line-height:1.55;max-width:640px;margin:0 0 24px;color:#2d2a25}
+.k-hero-grid .k-lead{font-size:17px;max-width:520px;margin-bottom:20px}
+.k-links{display:flex;flex-wrap:wrap;gap:24px;font-family:var(--mono);font-size:13px}
+.k-links a{text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:2px}
+.k-links a:hover{color:var(--tomato);border-color:var(--tomato)}
+.k-contact{display:flex;flex-wrap:wrap;gap:18px;font-family:var(--mono);font-size:12px;margin:0 0 24px}
+.k-contact a{text-decoration:none;border-bottom:1.5px solid var(--ink);padding-bottom:1px}
+.k-contact a:hover{color:var(--tomato);border-color:var(--tomato)}
+.k-ctas{display:flex;flex-wrap:wrap;gap:10px}
+.k-btn{
+  font-family:var(--mono);font-size:12px;text-decoration:none;padding:10px 13px;
+  border:2px solid var(--ink);border-radius:8px;background:var(--paper2);color:var(--ink);
+  box-shadow:3px 3px 0 var(--ink);display:inline-flex;align-items:center;gap:7px;
+}
+.k-btn.k-btn-pri{background:var(--ink);color:var(--paper)}
+.k-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+
+/* sections */
+.k-section{position:relative;padding:36px 0;border-bottom:1px solid rgba(28,26,23,.35)}
+.k-sec-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px;font-family:var(--mono);font-size:11px;letter-spacing:.08em}
+.k-sec-top .label{color:var(--tomato)}
+.k-sec-top .count{color:var(--steel)}
+.k-list-hero{padding:42px 0 6px}
+
+/* cutting board — marble-grained oiled wood */
+.board-wrap{position:relative;padding-left:34px}
+.project-board{
+  position:relative;
+  background-color:#b78b5d;
+  background-image:
+    linear-gradient(112deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,.05) 16%, transparent 30%),
+    linear-gradient(104deg, transparent 25%, rgba(249,239,218,.55) 27%, rgba(249,239,218,.08) 29.5%, transparent 33%),
+    linear-gradient(72deg, transparent 57%, rgba(249,239,218,.42) 59%, rgba(249,239,218,.05) 61.5%, transparent 65%),
+    linear-gradient(118deg, transparent 72%, rgba(249,239,218,.34) 74%, transparent 76.5%),
+    repeating-linear-gradient(91deg, rgba(46,27,11,.14) 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(88deg, rgba(255,255,255,.055) 0 1px, transparent 1px 15px),
+    linear-gradient(180deg,#c99f71 0%,#b5875b 48%,#a3764e 100%);
+  background-size:100% 100%, 220% 100%, 180% 100%, 260% 100%, 100% 100%, 100% 100%, 100% 100%;
+  background-position:0 0, 12% 0, 84% 0, 30% 0, 0 0, 0 0, 0 0;
+  border:2px solid var(--ink);border-radius:18px 22px 22px 18px;
+  box-shadow:5px 5px 0 var(--ink), inset 0 1px 0 rgba(255,255,255,.50), inset 0 -18px 26px rgba(40,24,10,.18);
+  padding:15px 24px 12px 26px;
+}
+.board-wrap .handle, .project-board .handle{
+  position:absolute;left:-32px;top:58px;height:44px;width:44px;
+  border:2px solid var(--ink);border-right:0;border-radius:14px 0 0 14px;
+  background-color:#b5875b;
+  background-image:repeating-linear-gradient(91deg,rgba(46,27,11,.14) 0 1px,transparent 1px 9px),
+    linear-gradient(180deg,#c99f71,#a3764e);
+  z-index:-1;
+}
+.board-wrap .handle::after, .project-board .handle::after{
+  content:"";position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);
+}
+.pb-head{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;
+  border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:0;
+}
+.pb-stamp{
+  display:inline-block;border:1.5px solid var(--tomato);color:var(--tomato);
+  padding:2px 6px;border-radius:4px;transform:rotate(-2deg);font-weight:700;white-space:nowrap;
+}
+.projects-list{list-style:none;margin:0;padding:0}
+.projects-list li{border-top:1.5px dashed rgba(28,26,23,.42)}
+.projects-list li:first-child{border-top:0}
+.proj-row{
+  display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:center;
+  padding:13px 6px;text-decoration:none;border-radius:8px;
+}
+.proj-n{
+  display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;
+  border:2px solid var(--ink);border-radius:50%;background:var(--paper2);
+  font-family:var(--mono);font-size:10px;font-weight:700;
+}
+.proj-body{display:flex;flex-direction:column;min-width:0}
+.proj-title{
+  font-family:var(--serif);font-weight:400;font-size:31px;line-height:1.04;
+  margin:0 0 3px;letter-spacing:-.01em;
+}
+.proj-meta{font-family:var(--mono);font-size:11px;color:#3b2e20}
+.proj-go{font-family:var(--mono);font-size:11px;white-space:nowrap;font-weight:700}
+.proj-row:hover{background:rgba(255,253,247,.42)}
+.proj-row:hover .proj-title{color:var(--tomato)}
+.proj-row:hover .proj-n{background:var(--tomato);color:var(--paper2);border-color:var(--tomato)}
+.k-empty-board{padding:24px;text-align:center;font-family:var(--mono);font-size:12px}
+
+/* stickers */
+.k-sticker{
+  position:absolute;width:108px;height:108px;z-index:2;
+  filter:drop-shadow(3px 3px 0 rgba(28,26,23,.22));pointer-events:none;
+}
+.k-sticker svg{display:block;width:100%;height:100%}
+.s-onigiri{right:-156px;top:78px;transform:rotate(8deg)}
+.s-sushi{left:-158px;top:330px;transform:rotate(-8deg)}
+.s-tomato{left:-162px;top:58px;transform:rotate(-7deg)}
+.s-tamago{right:-160px;top:70px;transform:rotate(6deg)}
+.s-takoyaki{left:-140px;bottom:72px;transform:rotate(6deg)}
+.s-bowl{right:-140px;bottom:70px;transform:rotate(-6deg)}
+
+/* recipe card */
+.recipe-wrap{position:relative;padding:10px 6px 12px 0}
+.recipe-card{
+  position:relative;background:var(--paper2);border:2px solid var(--ink);border-radius:10px;
+  box-shadow:6px 6px 0 var(--ink);padding:26px 20px 16px;transform:rotate(1.4deg);
+  background-image:radial-gradient(rgba(28,26,23,.06) 1px,transparent 1px);background-size:6px 6px;
+}
+.recipe-card::before{
+  content:"";position:absolute;top:-11px;left:50%;width:92px;height:21px;
+  transform:translateX(-50%) rotate(-2.4deg);background:rgba(230,194,92,.78);
+  border:1.5px solid rgba(28,26,23,.45);border-radius:2px;
+}
+.rec-head{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.rec-head span:last-child{color:var(--tomato)}
+.rec-who{display:flex;align-items:center;gap:12px;margin:12px 0 4px}
+.rec-avatar{width:62px;height:62px;border-radius:50%;object-fit:cover;border:2px solid var(--ink);flex:none}
+.rec-role{display:block;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tomato);margin-bottom:2px}
+.rec-sub{display:block;font-family:var(--mono);font-size:10px;color:var(--steel);margin:0}
+.rec-rule{border-top:1.5px dashed rgba(28,26,23,.45);margin:10px 0 11px}
+.rec-sec{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--herb);margin-bottom:7px}
+.ing{font-family:var(--mono);font-size:11.5px;display:flex;align-items:baseline;margin:0 0 6px}
+.ing .leader{flex:1;border-bottom:1.5px dotted rgba(28,26,23,.5);margin:0 6px 3px}
+.ing .amt{color:var(--tomato);white-space:nowrap}
+.rec-method{font-family:var(--mono);font-size:11.5px;line-height:1.65;margin:0 0 12px}
+.rec-method span{color:var(--steel)}
+.rec-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1.5px dashed rgba(28,26,23,.45);padding-top:11px;font-family:var(--mono);font-size:10.5px}
+.rec-foot a{text-decoration:none;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+.rec-foot a:hover{color:var(--tomato);border-color:var(--tomato)}
+.stamp{display:inline-block;border:2px solid var(--tomato);color:var(--tomato);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:9.5px;padding:4px 6px;transform:rotate(-3deg);white-space:nowrap}
+.recipe-card .rec-sticker{position:absolute;width:72px;height:72px;right:-40px;top:-50px;transform:rotate(8deg);filter:drop-shadow(2px 2px 0 rgba(28,26,23,.22));pointer-events:none}
+
+/* projects list page */
+.k-plain-title{font-family:var(--serif);font-weight:400;font-size:clamp(48px,7vw,78px);line-height:.92;letter-spacing:-.02em;margin:0 0 16px}
+.k-filterbar{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;margin:22px 0 0}
+.k-chips{display:flex;flex-wrap:wrap;gap:6px}
+.k-chip{font-family:var(--mono);font-size:11px;padding:6px 9px;border:1.5px solid var(--ink);border-radius:6px;background:var(--paper2);cursor:pointer}
+.k-chip:hover{background:var(--butter)}
+.k-chip.on{background:var(--ink);color:var(--paper)}
+.k-sort-label{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--steel)}
+.k-sort{font-family:var(--mono);font-size:11px;background:var(--paper2);border:1.5px solid var(--ink);border-radius:6px;padding:5px 8px;color:var(--ink)}
+.board-stage{position:relative;margin-top:26px}
+.board-stage .s-tomato{left:-160px;top:20px}
+.board-stage .s-tamago{right:-156px;top:20px}
+.board-stage .s-takoyaki{left:-140px;bottom:70px}
+.board-stage .s-bowl{right:-140px;bottom:70px}
+
+/* project detail */
+.k-article{max-width:980px}
+.k-back{display:inline-block;font-family:var(--mono);font-size:11px;text-decoration:none;border-bottom:1.5px solid var(--ink);margin-bottom:22px}
+.k-back:hover{color:var(--tomato);border-color:var(--tomato)}
+.k-article-title{font-family:var(--serif);font-weight:400;font-size:clamp(42px,6vw,72px);line-height:1;letter-spacing:-.02em;margin:14px 0 12px}
+.k-tagrow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:26px}
+.k-tag{font-family:var(--mono);font-size:10px;border:1.5px solid var(--ink);border-radius:4px;padding:3px 6px;background:var(--paper2)}
+.k-prose{font-size:16px;line-height:1.75}
+.k-prose h2{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.05;letter-spacing:-.01em;margin:32px 0 12px}
+.k-prose h3{font-family:var(--serif);font-weight:400;font-size:31px;line-height:1.08;margin:26px 0 10px}
+.k-prose p{margin:0 0 16px}
+.k-prose ul{list-style:disc;padding-left:22px;margin:0 0 18px}
+.k-prose ol{list-style:decimal;padding-left:24px;margin:0 0 18px}
+.k-prose li{margin-bottom:6px}
+.k-prose li::marker{color:var(--tomato)}
+.k-prose a{border-bottom:1.5px solid var(--tomato);text-decoration:none}
+.k-prose strong{font-weight:600}
+.k-prose code{font-family:var(--mono);font-size:.86em;background:var(--butter);border:1.5px solid var(--ink);border-radius:4px;padding:1px 4px}
+.k-prose pre{background:#1c1a17;color:#fbf7ed;padding:16px 18px;border:2px solid var(--ink);border-radius:6px;overflow:auto;font-family:var(--mono);font-size:13px;box-shadow:4px 4px 0 rgba(28,26,23,.22)}
+.k-prose pre code{background:none;border:0;color:inherit;padding:0}
+.k-prose blockquote{border-left:4px solid var(--tomato);margin:20px 0;padding:6px 0 6px 16px;font-family:var(--mono);font-size:13px;background:rgba(251,247,237,.6)}
+.k-prose img{max-width:100%;height:auto;border:2px solid var(--ink);border-radius:6px;box-shadow:4px 4px 0 rgba(28,26,23,.22)}
+.k-prose table{width:100%;border-collapse:collapse;font-size:13px;margin:18px 0}
+.k-prose th,.k-prose td{border:1.5px solid var(--ink);padding:7px 9px;text-align:left}
+.k-prose th{background:var(--wood);font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.k-prose iframe{width:100%;height:70vh;border:2px solid var(--ink);border-radius:6px;background:#fff;box-shadow:4px 4px 0 rgba(28,26,23,.22)}
+
+/* ttunatartare / reviews */
+.k-reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:24px}
+.k-review-card{background:var(--paper2);border:2px solid var(--ink);border-radius:6px;box-shadow:4px 4px 0 var(--ink);padding:16px 16px 12px;display:flex;flex-direction:column}
+.k-review-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:8px}
+.k-review-place{font-family:var(--serif);font-size:25px;line-height:1}
+.k-review-rate{font-family:var(--mono);font-size:11px;color:var(--tomato);white-space:nowrap}
+.k-review-text{font-size:13.5px;line-height:1.55;margin:0 0 14px;color:#39352e}
+.k-review-foot{display:flex;justify-content:space-between;gap:10px;margin-top:auto;font-family:var(--mono);font-size:10px;color:var(--steel);border-top:1.5px dashed rgba(28,26,23,.35);padding-top:9px}
+.k-review-foot a{text-decoration:none;border-bottom:1.5px solid var(--ink)}
+.k-empty{font-family:var(--mono);font-size:12px;color:var(--steel)}
+
+/* footer */
+.k-foot-wrap{max-width:980px;margin:0 auto;padding:0 28px 34px}
+.k-footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1.5px solid rgba(28,26,23,.35);padding-top:18px;font-family:var(--mono);font-size:11px;color:#5f5b52}
+.k-footer .ascii{white-space:pre;color:var(--steel)}
+
+/* responsive */
+@media (max-width:1180px){
+  .k-sticker{display:none}
+}
+@media (max-width:900px){
+  .k-hero-grid{grid-template-columns:1fr;gap:34px;padding-top:40px}
+  .recipe-card{transform:none}
+}
+@media (max-width:820px){
+  .k-nav-wrap{padding:16px 18px 0}
+  .knife-nav{height:auto;margin:0;background:var(--wood);border:2px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:10px 12px}
+  .knife-svg{display:none}
+  .knife-brand{position:static;transform:none;display:inline-block;color:var(--ink);margin-bottom:6px}
+  .knife-brand .at{color:var(--tomato)}
+  .knife-links{position:static;flex-wrap:wrap;font-size:11px;gap:2px}
+  .k-page{padding:18px 18px 20px}
+  .k-foot-wrap{padding:0 18px 26px}
+  .board-wrap{padding-left:26px}
+  .proj-row{grid-template-columns:29px 1fr}
+  .proj-go{grid-column:2}
+  .k-footer .ascii{display:none}
+  .k-prose iframe{height:60vh}
+}
+@media (max-width:560px){
+  .knife-links .idx{display:none}
+  .rec-foot{flex-wrap:wrap}
+}
