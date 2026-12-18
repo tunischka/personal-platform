@@ -40,7 +40,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       </main>
 
       <footer className="border-t px-4 py-6 text-sm opacity-70 max-w-5xl mx-auto">
-        © {new Date().getFullYear()} My Site
+        © {new Date().getFullYear()} Tuna Gökgöz
       </footer>
     </div>
   );

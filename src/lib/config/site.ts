@@ -1,4 +1,4 @@
 export const siteConfig = {
-  name: "My Site",
-  description: "Personal platform starter.",
+  name: "Tuna Gökgöz",
+  description: "Cybersecurity portfolio of Tuna Gökgöz — projects, CTF writeups, and CV.",
 };
