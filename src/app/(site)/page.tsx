@@ -16,18 +16,10 @@ export default function Home() {
     <div className="k-page">
       <section className="k-hero-grid">
         <div>
-          <div className="k-eyebrow">
-            <b>[</b> chef&apos;s profile // cybersecurity portfolio <b>]</b>
-          </div>
           <h1 className="k-name">
             <span className="tuna-line">
               <span className="tuna-cut">
                 <span className="meat">Tuna</span>
-              </span>
-              <span className="catch-tag">
-                catch of the day
-                <br />
-                <b>net 1 dev</b>
               </span>
             </span>
             <em>Gökgöz</em>
@@ -60,20 +52,14 @@ export default function Home() {
               <img className="rec-avatar" src="/images/avatar.jpeg" alt="Tuna Gökgöz" />
               <div>
                 <span className="rec-role">chef&apos;s profile</span>
-                <span className="rec-sub">1 serving · served warm</span>
               </div>
             </div>
             <div className="rec-rule" />
-            <div className="rec-sec">Ingredients</div>
-            <div className="ing"><span>web exploitation</span><span className="leader" /><span className="amt">2 cups</span></div>
-            <div className="ing"><span>network forensics</span><span className="leader" /><span className="amt">1 tbsp</span></div>
-            <div className="ing"><span>CTF writeups</span><span className="leader" /><span className="amt">to taste</span></div>
-            <div className="ing"><span>MIS @ Boğaziçi</span><span className="leader" /><span className="amt">1 leaf</span></div>
-            <div className="rec-sec" style={{ marginTop: 12 }}>Method</div>
-            <p className="rec-method">
-              recon → exploit → report → serve warm.
-              <br />
-              <span>no filler. no overbaking.</span>
+            <p className="rec-summary">
+              Management Information Systems student at Boğaziçi University with a background in QA testing,
+              data analysis, and cybersecurity. A proactive learner who balances technical skills with a
+              high-pressure work ethic gained from professional kitchen environments and team-based projects.
+              Focused on practical problem-solving and adaptable to international work environments.
             </p>
             <div className="rec-foot">
               <span className="stamp">served warm</span>
@@ -91,7 +77,6 @@ export default function Home() {
 
         <div className="k-sec-top">
           <span className="label">[ 01 // today&apos;s board ]</span>
-          <span className="count">{projects.length} pieces · cut to order</span>
         </div>
         <ProjectBoard items={projects} />
       </section>
